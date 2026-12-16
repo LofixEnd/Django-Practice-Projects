@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+  <!-- Back Link (Aligned with Navbar) -->
+  <div class="mb-6">
+    <a href="{% url 'home' %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+      <span>&larr;</span>
+      <span>Back to all posts</span>
+    </a>
+  </div>
+
+  <!-- Full Post Card -->
+  <article class="max-w-3xl bg-white rounded-xl border border-red-100 p-6 sm:p-10 shadow-xs">
+    
+    <!-- Author Badge -->
+    <div class="flex items-center gap-3 mb-4">
+      <span class="inline-flex items-center rounded-md bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">
+        {{ post.author }}
+      </span>
+    </div>
+
+    <!-- Post Title -->
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-6 pb-6 border-b border-red-100">
+      {{ post.title }}
+    </h1>
+
+    <!-- Full Post Content -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-4">
+      {{ post.text|linebreaks }}
+    </div>
+
+  </article>
+
+</div>
+{% endblock content %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  
+  <!-- Page Header (Aligned with Navbar) -->
+  <div class="mb-10 border-b border-red-200/80 pb-6">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+      Latest Posts
+    </h1>
+    <p class="mt-2 text-sm text-gray-600">
+      Thoughts, stories, and ideas.
+    </p>
+  </div>
+
+  <!-- Posts List (Single Loop) -->
+  <div class="max-w-3xl space-y-6">
+    {% for post in object_list %}
+      <article class="bg-white rounded-xl border border-red-100 p-6 sm:p-8 shadow-xs hover:shadow-md hover:border-red-200 transition-all">
+        
+        <!-- Author Badge -->
+        <div class="flex items-center gap-2 text-xs font-medium text-gray-500 mb-3">
+          <span class="inline-flex items-center rounded-md bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">
+            {{ post.author }}
+          </span>
+        </div>
+
+        <!-- Clickable Post Title -->
+        <h2 class="text-xl font-bold text-gray-900 tracking-tight mb-3">
+          <a href="{% url 'post_detail' post.pk %}" class="hover:text-red-700 transition-colors">
+            {{ post.title }}
+          </a>
+        </h2>
+
+        <!-- Post Body -->
+        <p class="text-gray-600 leading-relaxed">
+          {{ post.text }}
+        </p>
+        
+      </article>
+    {% empty %}
+      <div class="bg-white rounded-xl border border-red-100 p-12 text-center">
+        <p class="text-gray-500 font-medium">No posts published yet.</p>
+        <p class="text-sm text-gray-400 mt-1">Check back soon for new updates.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock content %}
