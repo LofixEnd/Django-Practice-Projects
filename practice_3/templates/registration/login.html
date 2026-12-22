@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
+  <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-md border border-red-100">
+    
+    <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Create Post</h2>
+
+    <form action="" method="post" class="space-y-5">
+      {% csrf_token %}
+
+      <!-- Non-field errors (if any) -->
+      {% if form.non_field_errors %}
+        <div class="p-3 bg-red-100 text-red-700 text-sm rounded-lg">
+          {{ form.non_field_errors }}bg-white
+        </div>
+      {% endif %}
+
+      <!-- Loop through each field to style labels and inputs -->
+      {% for field in form %}
+        <div>
+          <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-800 mb-1">
+            {{ field.label }}
+          </label>
+          
+          {{ field }}
+
+          {% if field.help_text %}
+            <p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
+          {% endif %}
+
+          {% if field.errors %}
+            <p class="mt-1 text-xs text-red-600">{{ field.errors.0 }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-150 cursor-pointer">
+        login
+      </button>
+      <a href="{% url 'home' %}" class="block w-full text-center bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2.5 px-4 rounded-lg transition duration-150 cursor-pointer">
+                Cancel
+            </a>
+    </form>
+      
+  </div>
+  
+</div>
+{% endblock content %}
